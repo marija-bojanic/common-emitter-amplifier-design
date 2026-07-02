@@ -1,0 +1,16 @@
+# LaTeX build files
+*.aux
+*.log
+*.synctex.gz
+*.out
+*.fls
+*.fdb_latexmk
+*.toc
+
+# Simulation / temp files
+*.dat
+*.dpl
+
+# IDE / misc
+.vscode/
+.idea/
