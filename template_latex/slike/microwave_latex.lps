@@ -1,0 +1,112 @@
+%! PostScript set of library objects for XCircuit
+%  Version: 3.9
+%  Library name is: (microwave)
+%  Author: Dusan Grujic,,, <dusan.grujic@etf.bg.ac.rs>
+%
+% XCircuitLib library objects
+
+/::tlineu_latex {
+<</@L ($L$) /@Z ($Z$) >> begingate
+1 1.000 -64 0 16 0.000 360.000 xcarc
+1 1.000 -96 0 -64 0 2 polygon
+1 1.000 -64 16 64 16 2 polygon
+1 1.000 -64 -16 64 -16 2 polygon
+1 1.000 64 0 16 270.000 450.000 xcarc
+1 1.000 80 0 96 0 2 polygon
+mark @Z {/Times-Roman cf} ctmk 145 0 1.000 0 26 label
+mark @L {/Times-Roman cf} ctmk 145 0 1.000 0 -51 label
+endgate
+} def
+
+
+
+/::balun_transformer {
+begingate
+0.500 0 -32 0 analog::inductor
+-0.500 0 0 32 analog::inductor
+-0.500 0 0 -32 analog::inductor
+0.500 0 -25 27 generic::dot
+0.500 0 -8 58 generic::dot
+0.500 0 -8 -6 generic::dot
+0.500 0 0 0 generic::dot
+0.250 270 11 0 analog::gnd
+1 1.000 1 0 11 0 2 polygon
+0.250 360 -32 -32 analog::gnd
+endgate
+} def
+
+/::antenna1 {
+begingate
+1 1.000 -48 64 0 16 48 64 -48 64 4 polygon
+1 1.000 0 16 0 -64 2 polygon
+endgate
+} def
+
+
+/::probex1 {
+begingate
+272 1.000 0 0 24 8 0 16 3 polygon
+1 1.000 0 0 0 -16 2 polygon
+1 1.000 0 32 0 -16 2 polygon
+1 1.000 -32 32 -32 -16 2 polygon
+endgate
+} def
+
+/::GSG_probe {
+begingate
+272 1.000 0 16 24 24 0 32 3 polygon
+1 1.000 0 16 0 0 2 polygon
+1 1.000 0 -16 0 -32 2 polygon
+1 1.000 0 -48 0 -64 -32 -64 -32 48 0 48 0 32 6 polygon
+1 1.000 0 32 0 -48 2 polygon
+272 1.000 0 -16 24 -8 0 0 3 polygon
+272 1.000 0 -48 24 -40 0 -32 3 polygon
+endgate
+} def
+
+/::GSGSG_probe {
+begingate
+272 1.000 0 48 24 56 0 64 3 polygon
+1 1.000 0 48 0 32 2 polygon
+1 1.000 0 16 0 0 2 polygon
+1 1.000 0 -16 0 -96 -32 -96 -32 80 0 80 0 64 6 polygon
+1 1.000 0 64 0 -16 2 polygon
+272 1.000 0 16 24 24 0 32 3 polygon
+272 1.000 0 -16 24 -8 0 0 3 polygon
+272 1.000 0 -48 24 -40 0 -32 3 polygon
+272 1.000 0 -80 24 -72 0 -64 3 polygon
+endgate
+} def
+
+/::chip_pad_sq {
+begingate
+1 1.000 0 16 0 0 16 0 16 16 0 16 5 polygon
+endgate
+} def
+
+/::chip_pad_oct {
+begingate
+1 1.000 8 0 12 0 16 4 16 8 16 12 12 16 8 16 4 16 0 12 0 8 0 4 4 0 8 0 13 
+polygon
+endgate
+} def
+
+/::quadrature_block {
+begingate
+1 1.000 48 48 16 48 -48 -80 -80 -80 4 polygon
+1 1.000 -80 48 -48 48 16 -80 48 -80 4 polygon
+1.000 0 48 48 generic::circle
+1.000 0 48 -80 generic::circle
+-1.000 0 -80 48 generic::circle
+-1.000 0 -80 -80 generic::circle
+(o) {Ss} (0) {/Times-Roman cf} 4 17 0 1.000 64 64 label
+(o) {Ss} (0) {ns} (-9) {/Times-Roman cf} 6 17 0 1.000 64 -64 label
+endgate
+} def
+
+
+
+
+% EndLib
+
+

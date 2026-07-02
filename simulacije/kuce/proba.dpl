@@ -1,0 +1,48 @@
+<Qucs Schematic 0.0.20>
+<Properties>
+  <View=0,-176,1441,1377,1,0,0>
+  <Grid=10,10,0>
+  <DataSet=proba.dat>
+  <DataDisplay=proba.sch>
+  <OpenDisplay=1>
+  <Script=proba.m>
+  <RunScript=0>
+  <showFrame=0>
+  <FrameText0=Title>
+  <FrameText1=Drawn By:>
+  <FrameText2=Date:>
+  <FrameText3=Revision:>
+</Properties>
+<Symbol>
+</Symbol>
+<Components>
+</Components>
+<Wires>
+</Wires>
+<Diagrams>
+  <Rect 90 365 477 335 3 #c0c0c0 1 00 1 0 0.2 1 1 -0.1 0.5 1.1 1 -0.1 0.5 1.1 315 0 225 "" "" "" "">
+	<"Vin.Vt" #0000ff 0 3 0 0 0>
+  </Rect>
+  <Rect 81 728 491 306 3 #c0c0c0 1 00 1 0 0.2 1 1 -0.1 0.5 1.1 1 -0.1 0.5 1.1 315 0 225 "" "" "" "">
+	<"Vout.Vt" #0000ff 0 3 0 0 0>
+  </Rect>
+  <Rect 670 476 683 446 3 #c0c0c0 1 00 1 0 0.2 1 1 -0.1 0.5 1.1 1 -0.1 0.5 1.1 315 0 225 "" "" "" "">
+	<"Vin.Vt" #0000ff 0 3 0 0 0>
+	<"Vout.Vt" #ff0000 0 3 0 0 0>
+	  <Mkr 0.00025 94 -114 3 0 0>
+	  <Mkr 0.00076 164 -457 3 0 0>
+  </Rect>
+  <Rect 810 836 453 246 3 #c0c0c0 1 10 1 0 200000 1e+06 1 14.0865 10 35.8533 1 -1 1 1 315 0 225 "" "" "" "">
+	<"Gain" #0000ff 0 3 0 0 0>
+	  <Mkr 1025.99 335 -279 3 0 0>
+  </Rect>
+  <Rect 120 1233 431 282 3 #c0c0c0 1 10 1 0 100000 1e+06 1 -2637.16 10000 33443.5 1 -1 0.5 1 315 0 225 "" "" "" "">
+	<"Rin" #0000ff 0 3 0 0 0>
+	  <Mkr 1000 276 -244 3 0 0>
+  </Rect>
+  <Rect 820 1301 518 321 3 #c0c0c0 1 00 1 0 0.2 1 1 -0.1 0.5 1.1 1 -0.1 0.5 1.1 315 0 225 "" "" "" "">
+	<"V1.It" #0000ff 0 3 0 0 0>
+  </Rect>
+</Diagrams>
+<Paintings>
+</Paintings>

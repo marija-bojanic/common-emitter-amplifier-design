@@ -1,0 +1,398 @@
+%! PostScript set of library objects for XCircuit
+%  Version: 3.9
+%  Library name is: (rfblocks)
+%  Author: Dusan Grujic,,, <dusan.grujic@etf.bg.ac.rs>
+%
+% XCircuitLib library objects
+
+/::empty_block_latex {
+begingate
+0 2.000 -96 96 -96 -96 96 -96 96 96 4 polygon
+0 1.000 -88 88 -88 -88 88 -88 88 88 4 polygon
+endgate
+} def
+
+/::vco_latex {
+begingate
+-44 0 beginpath
+-44 64 4 64 4 0 curveto
+4 -64 52 -64 52 0 curveto
+1 1.000 endpath
+1 1.000 4 0 88 0.000 360.000 xcarc
+1 2.000 4 0 96 0.000 360.000 xcarc
+endgate
+} def
+
+
+/::fdiv_latex {
+<</@N ($N$) >> begingate
+0 2.000 -96 96 -96 -96 96 -96 96 96 4 polygon
+0 1.000 -88 88 -88 -88 88 -88 88 88 4 polygon
+1 1.000 -128 0 -96 0 2 polygon
+1 1.000 128 0 96 0 2 polygon
+1 1.000 -38 0 -18 0 2 polygon
+1 1.000 -28 8 4 0.000 360.000 xcarc
+1 1.000 -28 -8 4 0.000 360.000 xcarc
+mark @N {/Times-Roman cf} ctmk 148 0.000 1.000 -16 0 label
+endgate
+} def
+
+/::amp_latex {
+<</@Label ($Amp$) >> begingate
+1 1.000 -56 96 -56 -96 80 0 -56 96 4 polygon
+1 2.000 -64 112 -64 -112 96 0 -64 112 4 polygon
+1 1.000 -64 0 -96 0 2 polygon
+1 1.000 128 0 96 0 2 polygon
+mark @Label {/Times-Roman cf} ctmk 149 0.000 1.000 0 0 label
+endgate
+} def
+
+/::amp_2stage_latex {
+<</@Label ($Amp$) >> begingate
+1 1.000 -24 96 -24 -96 112 0 -24 96 4 polygon
+1 2.000 -32 112 -32 -112 128 0 -32 112 4 polygon
+1 1.000 -98 0 -128 0 2 polygon
+1 1.000 158 0 128 0 2 polygon
+1 2.000 -32 68 -98 114 -98 -114 -32 -68 4 polygon
+1 1.000 -34 58 -88 96 -88 -96 -32 -56 4 polygon
+mark @Label {/Times-Roman cf} ctmk 149 0.000 1.000 32 0 label
+endgate
+} def
+
+/::vga_latex {
+begingate
+1 1.000 -32 80 -32 -80 84 0 -32 80 4 polygon
+1 2.000 -40 96 -40 -96 96 0 -40 96 4 polygon
+1 2.000 -56 -88 60 56 2 polygon
+1 2.000 60 56 44 48 2 polygon
+1 2.000 60 56 56 40 2 polygon
+1 1.000 -41 0 -80 0 2 polygon
+1 1.000 96 0 128 0 2 polygon
+endgate
+} def
+
+/analog::resistor {
+begingate
+1 1.000 0 64 0 36 2 polygon
+1 1.000 0 -64 0 -36 2 polygon
+1 1.000 0 -36 14 -30 -14 -18 14 -6 -14 6 14 18 -14 30 0 36 8 polygon
+1.000 0.000 0.000 scb
+(r.1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(r.2) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+(spice:R%i %pr.1 %pr.2 1.0K) {/Times-Roman cf} 2 0 0.000 1.000 -208 -160 
+infolabel
+(sim:r %pr.1 %pr.2) {/Times-Roman cf} 2 0 0.000 1.000 -208 -208 infolabel
+endgate
+} def
+
+/::dca_latex {
+begingate
+1.000 0.000 0 0 analog::resistor
+0 2.000 -96 96 -96 -96 96 -96 96 96 4 polygon
+0 1.000 -88 88 -88 -88 88 -88 88 88 4 polygon
+1 1.000 -128 0 -96 0 2 polygon
+1 1.000 128 0 96 0 2 polygon
+1 2.000 80 128 60 96 2 polygon
+1 2.000 80 128 70 123 2 polygon
+1 2.000 -80 -128 -60 -96 2 polygon
+1 2.000 80 128 80 118 2 polygon
+endgate
+} def
+
+/::phshift_latex {
+begingate
+1 2.000 80 144 60 112 2 polygon
+1 2.000 80 144 70 139 2 polygon
+1 2.000 -80 -112 -60 -80 2 polygon
+1 2.000 80 144 80 134 2 polygon
+1 2.000 0 16 112 0.000 360.000 xcarc
+1 1.000 0 16 104 0.000 360.000 xcarc
+(f) {/Symbol-Oblique cf} 2 21 0.000 2.000 -6 23 label
+1 1.000 144 16 112 16 2 polygon
+1 1.000 -112 16 -144 16 2 polygon
+endgate
+} def
+
+/::pll_latex {
+begingate
+0 2.000 -96 112 -96 -80 96 -80 96 112 4 polygon
+0 1.000 -88 104 -88 -72 88 -72 88 104 4 polygon
+1 1.000 -128 16 -96 16 2 polygon
+1 1.000 128 80 96 80 2 polygon
+1 1.000 128 -48 96 -48 2 polygon
+1 1.000 0 -80 0 -112 2 polygon
+1 1.000 -48 48 0 48 0 16 -48 16 spline
+1 1.000 0 -16 48 -16 48 16 0 16 spline
+endgate
+} def
+
+/::mix_latex {
+begingate
+1 2.000 0 272 112 0.000 360.000 xcarc
+1 1.000 0 272 104 0.000 360.000 xcarc
+1 2.000 -32 304 32 240 2 polygon
+1 2.000 -32 240 32 304 2 polygon
+endgate
+} def
+
+/::mix_small {
+begingate
+1 2.000 0 0 80 0.000 360.000 xcarc
+1 1.000 0 0 72 0.000 360.000 xcarc
+1 2.000 -32 32 32 -32 2 polygon
+1 2.000 -32 -32 32 32 2 polygon
+endgate
+} def
+
+
+/::iq_latex {
+begingate
+1 2.000 0 272 112 0.000 360.000 xcarc
+1 1.000 0 272 104 0.000 360.000 xcarc
+1 2.000 -32 304 32 240 2 polygon
+1 2.000 -32 240 32 304 2 polygon
+1 2.000 0 -272 112 0.000 360.000 xcarc
+1 1.000 0 -272 104 0.000 360.000 xcarc
+1 2.000 -32 -240 32 -304 2 polygon
+1 2.000 -32 -304 32 -240 2 polygon
+0 2.000 -96 96 -96 -96 96 -96 96 96 4 polygon
+0 1.000 -88 88 -88 -88 88 -88 88 88 4 polygon
+1 1.000 -88 -88 88 88 2 polygon
+(0) {/Times-Roman cf} 2 21 0.000 1.000 -32 32 label
+{ns} (90) {/Times-Roman cf} 3 21 0.000 1.000 32 -48 label
+1 1.000 -128 0 -96 0 2 polygon
+1 1.000 -112 272 -128 272 2 polygon
+1 1.000 112 272 128 272 2 polygon
+1 1.000 0 160 0 96 2 polygon
+1 1.000 0 -96 0 -160 2 polygon
+1 1.000 112 -272 128 -272 2 polygon
+1 1.000 -112 -272 -128 -272 2 polygon
+endgate
+} def
+
+/::_iqmod_latex {
+begingate
+1 2.000 -128 272 112 0.000 360.000 xcarc
+1 1.000 -128 272 104 0.000 360.000 xcarc
+1 2.000 -160 304 -96 240 2 polygon
+1 2.000 -160 240 -96 304 2 polygon
+1 2.000 -128 -272 112 0.000 360.000 xcarc
+1 1.000 -128 -272 104 0.000 360.000 xcarc
+1 2.000 -160 -240 -96 -304 2 polygon
+1 2.000 -160 -304 -96 -240 2 polygon
+0 2.000 32 96 32 -96 224 -96 224 96 4 polygon
+0 1.000 40 88 40 -88 216 -88 216 88 4 polygon
+1 1.000 256 0 224 0 2 polygon
+{ns} (S) {/Symbol cf} 3 21 0.000 2.000 128 0 label
+0 2.000 -224 96 -224 -96 -32 -96 -32 96 4 polygon
+0 1.000 -216 88 -216 -88 -40 -88 -40 88 4 polygon
+1 1.000 -216 -88 -40 88 2 polygon
+(0) {/Times-Roman cf} 2 21 0.000 1.000 -160 32 label
+{ns} (90) {/Times-Roman cf} 3 21 0.000 1.000 -96 -48 label
+1 1.000 -256 0 -224 0 2 polygon
+1 1.000 -256 272 -240 272 2 polygon
+1 1.000 -16 272 128 272 128 96 3 polygon
+1 1.000 -16 -272 128 -272 128 -96 3 polygon
+1 1.000 -240 -272 -256 -272 2 polygon
+1 1.000 -128 96 -128 160 2 polygon
+1 1.000 -128 -96 -128 -160 2 polygon
+endgate
+} def
+
+/::iqmod_latex {
+begingate
+1 2.000 -128 208 112 0.000 360.000 xcarc
+1 1.000 -128 208 104 0.000 360.000 xcarc
+1 2.000 -160 240 -96 176 2 polygon
+1 2.000 -160 176 -96 240 2 polygon
+1 2.000 -128 -208 112 0.000 360.000 xcarc
+1 1.000 -128 -208 104 0.000 360.000 xcarc
+1 2.000 -160 -176 -96 -240 2 polygon
+1 2.000 -160 -240 -96 -176 2 polygon
+0 2.000 32 96 32 -96 224 -96 224 96 4 polygon
+0 1.000 40 88 40 -88 216 -88 216 88 4 polygon
+1 1.000 256 0 224 0 2 polygon
+{ns} (S) {/Symbol cf} 3 21 0.000 2.000 128 0 label
+1 1.000 -16 208 128 208 128 96 3 polygon
+1 1.000 -16 -208 128 -208 128 -96 3 polygon
+endgate
+} def
+
+/::pllq_latex {
+begingate
+0 2.000 -96 112 -96 -80 96 -80 96 112 4 polygon
+0 1.000 -88 104 -88 -72 88 -72 88 104 4 polygon
+1 1.000 128 -16 96 -16 2 polygon
+1 1.000 128 64 96 64 2 polygon
+-56 16 beginpath
+-56 80 -8 80 -8 16 curveto
+-8 -48 40 -48 40 16 curveto
+1 1.000 endpath
+-40 16 beginpath
+-40 80 8 80 8 16 curveto
+8 -48 56 -48 56 16 curveto
+1 1.000 endpath
+1 1.000 0 16 72 0.000 360.000 xcarc
+endgate
+} def
+
+/generic::circle {
+% trivial
+begingate
+1 1.000 16 0 6 0.000 360.000 xcarc
+1 1.000 0 0 10 0 2 polygon
+1.000 0.000 0.000 scb
+(out) {/Times-Roman cf} 2 4 -0.000 1.000 16 0 pinlabel
+(out) {/Times-Roman cf} 2 7 -0.000 1.000 0 0 pinlabel
+endgate
+} def
+
+/::spdt_latex {
+begingate
+0 2.000 -96 80 -96 -112 96 -112 96 80 4 polygon
+0 1.000 -88 72 -88 -104 88 -104 88 72 4 polygon
+1 1.000 -128 -16 -96 -16 2 polygon
+1 1.000 128 48 96 48 2 polygon
+1 1.000 128 -80 96 -80 2 polygon
+1.000 0.000 -48 -16 generic::circle
+-1.000 0.000 48 -80 generic::circle
+-1.000 0.000 48 48 generic::circle
+1 1.000 -96 -16 -48 -16 2 polygon
+1 1.000 48 48 96 48 2 polygon
+1 1.000 48 -80 96 -80 2 polygon
+1 2.000 -32 -16 32 48 2 polygon
+1 1.000 0 80 0 112 2 polygon
+1 1.000 0 80 0 32 2 polygon
+1 1.000 0 32 4 44 2 polygon
+1 1.000 0 32 -4 44 2 polygon
+endgate
+} def
+
+/::lpf_latex {
+<</@fc ($f_\\mr{c}=1~\\mr{GHz}$) /@Type (Butterworth) >> begingate
+mark @fc {/Times-Roman cf} ctmk 145 0.000 0.750 0 -72 label
+mark @Type {/Times-Roman cf} ctmk 145 0.000 0.750 0 64 label
+0 2.000 -96 96 -96 -96 96 -96 96 96 4 polygon
+0 1.000 -88 88 -88 -88 88 -88 88 88 4 polygon
+1 1.000 -128 0 -96 0 2 polygon
+1 1.000 128 0 96 0 2 polygon
+1 1.000 -16 64 16 -32 48 16 -48 16 spline
+1 1.000 -16 32 16 -64 48 -16 -48 -16 spline
+1 1.000 -9 9 11 23 2 polygon
+endgate
+} def
+
+/::lpf2_latex {
+<</@fc ($f_\\mr{c}=1~\\mr{GHz}$) /@Type (Butterworth) >> begingate
+mark @fc {/Times-Roman cf} ctmk 145 0.000 0.750 0 -72 label
+mark @Type {/Times-Roman cf} ctmk 145 0.000 0.750 0 64 label
+0 2.000 -96 96 -96 -96 96 -96 96 96 4 polygon
+0 1.000 -88 88 -88 -88 88 -88 88 88 4 polygon
+1 1.000 -128 0 -96 0 2 polygon
+1 1.000 128 0 96 0 2 polygon
+1 2.000 -64 48 16 48 64 -48 3 polygon
+endgate
+} def
+
+/::hpf_latex {
+<</@fc ($f_\\mr{c}=1~\\mr{GHz}$) /@Type (Butterworth) >> begingate
+mark @fc {/Times-Roman cf} ctmk 145 0.000 0.750 0 -72 label
+mark @Type {/Times-Roman cf} ctmk 145 0.000 0.750 0 64 label
+0 2.000 -96 96 -96 -96 96 -96 96 96 4 polygon
+0 1.000 -88 88 -88 -88 88 -88 88 88 4 polygon
+1 1.000 -128 0 -96 0 2 polygon
+1 1.000 128 0 96 0 2 polygon
+1 1.000 -16 64 16 -32 48 16 -48 16 spline
+1 1.000 -16 32 16 -64 48 -16 -48 -16 spline
+1 1.000 -9 -23 11 -9 2 polygon
+endgate
+} def
+
+/::hpf2_latex {
+<</@fc ($f_\\mr{c}=1~\\mr{GHz}$) /@Type (Butterworth) >> begingate
+mark @fc {/Times-Roman cf} ctmk 145 0.000 0.750 0 -72 label
+mark @Type {/Times-Roman cf} ctmk 145 0.000 0.750 0 64 label
+0 2.000 -96 96 -96 -96 96 -96 96 96 4 polygon
+0 1.000 -88 88 -88 -88 88 -88 88 88 4 polygon
+1 1.000 -128 0 -96 0 2 polygon
+1 1.000 128 0 96 0 2 polygon
+1 2.000 -64 -48 -16 48 64 48 3 polygon
+endgate
+} def
+
+/::bpf_latex {
+<</@f0 ($f_\\mr{0}=1~\\mr{GHz}$) /@BW ($BW=100~\\mr{MHz}$) /@Type (Butterworth) >> 
+begingate
+mark @f0 {/Times-Roman cf} ctmk 145 0.000 0.750 -16 -72 label
+mark @BW {/Times-Roman cf} ctmk 145 0.000 0.750 0 -120 label
+mark @Type {/Times-Roman cf} ctmk 145 0.000 0.750 0 64 label
+0 2.000 -96 96 -96 -96 96 -96 96 96 4 polygon
+0 1.000 -88 88 -88 -88 88 -88 88 88 4 polygon
+1 1.000 -128 0 -96 0 2 polygon
+1 1.000 128 0 96 0 2 polygon
+1 1.000 -16 48 16 -48 48 0 -48 0 spline
+1 1.000 -16 16 16 -80 48 -32 -48 -32 spline
+1 1.000 -9 -39 11 -25 2 polygon
+1 1.000 -16 80 16 -16 48 32 -48 32 spline
+1 1.000 -9 25 11 39 2 polygon
+endgate
+} def
+
+/::bpf2_latex {
+<</@f0 ($f_\\mr{0}=1~\\mr{GHz}$) /@BW ($BW=100~\\mr{MHz}$) /@Type (Butterworth) >> 
+begingate
+mark @f0 {/Times-Roman cf} ctmk 145 0.000 0.750 -16 -72 label
+mark @BW {/Times-Roman cf} ctmk 145 0.000 0.750 0 -120 label
+mark @Type {/Times-Roman cf} ctmk 145 0.000 0.750 0 64 label
+0 2.000 -96 96 -96 -96 96 -96 96 96 4 polygon
+0 1.000 -88 88 -88 -88 88 -88 88 88 4 polygon
+1 1.000 -128 0 -96 0 2 polygon
+1 1.000 128 0 96 0 2 polygon
+1 2.000 -64 -48 -32 48 32 48 64 -48 4 polygon
+endgate
+} def
+
+/::brj_latex {
+<</@f0 ($f_\\mr{0}=1~\\mr{GHz}$) /@BW ($BW=100~\\mr{MHz}$) /@Type (Butterworth) >> 
+begingate
+mark @f0 {/Times-Roman cf} ctmk 145 0.000 0.750 -16 -72 label
+mark @BW {/Times-Roman cf} ctmk 145 0.000 0.750 0 -120 label
+mark @Type {/Times-Roman cf} ctmk 145 0.000 0.750 0 64 label
+0 2.000 -96 96 -96 -96 96 -96 96 96 4 polygon
+0 1.000 -88 88 -88 -88 88 -88 88 88 4 polygon
+1 1.000 -128 0 -96 0 2 polygon
+1 1.000 128 0 96 0 2 polygon
+1 1.000 -16 48 16 -48 48 0 -48 0 spline
+1 1.000 -16 16 16 -80 48 -32 -48 -32 spline
+1 1.000 -9 -7 11 7 2 polygon
+1 1.000 -16 80 16 -16 48 32 -48 32 spline
+endgate
+} def
+
+/::brj2_latex {
+<</@f0 ($f_\\mr{0}=1~\\mr{GHz}$) /@BW ($BW=100~\\mr{MHz}$) /@Type (Butterworth) >> 
+begingate
+mark @f0 {/Times-Roman cf} ctmk 145 0.000 0.750 -16 -72 label
+mark @BW {/Times-Roman cf} ctmk 145 0.000 0.750 0 -120 label
+mark @Type {/Times-Roman cf} ctmk 145 0.000 0.750 0 64 label
+0 2.000 -96 96 -96 -96 96 -96 96 96 4 polygon
+0 1.000 -88 88 -88 -88 88 -88 88 88 4 polygon
+1 1.000 -128 0 -96 0 2 polygon
+1 1.000 128 0 96 0 2 polygon
+1 2.000 -64 48 -32 48 -16 -48 16 -48 32 48 64 48 6 polygon
+endgate
+} def
+
+/::wilkinson_block_latex {
+begingate
+0 2.000 -80 96 -80 -96 112 -96 112 96 4 polygon
+0 1.000 -72 88 -72 -88 104 -88 104 88 4 polygon
+1 1.000 -48 0 -16 0 48 64 80 64 4 polygon
+1 1.000 -16 0 48 -64 80 -64 3 polygon
+endgate
+} def
+
+% EndLib
+
+
